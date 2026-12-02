@@ -1,0 +1,32 @@
+CA 14-2. AWS Organizations를 활용한 계정 관리 (26) — 작업 내용 (2026-12-02)
+
+[강의자료 14-2(26).pptx, 19장 → 23장]
+- 약어 하단 표기: 6·7·9~12·14~18장(변경 후 6·7·9~12·15~19장), 발표자 노트에도 기록
+- 2장 부제에 (26) 추가
+- 18장(원본 17장) SCP 예시 오타 정정: 중복 logs:DeleteLogGroup → 두 번째를 logs:DeleteLogStream
+- 신규 13장 기업 사례 - Volkswagen Financial Services 거버넌스 (AWS 고객 사례)
+- 신규 20장 기업 사례 - SCP 가드레일 활용: GE·GoDaddy·Bancolombia (AWS Organizations 고객 페이지)
+- 신규 21장 실습과제 - SCP 가드레일 평가와 체험 (코랩·가이드북 링크)
+- 신규 22장 실습 해설 - SCP 판정 읽는 법 (판정 흐름, 판정표, SCP vs 권한 경계)
+- 원본 14-2.pptx는 변경하지 않음
+
+[코랩 CA14-2_실습과제(26).ipynb — CA실습자료 폴더]
+A 인증(보안 비밀) → B 조직 조회(읽기 전용) → C 정책 시뮬레이터 판정표 → D 권한 경계 역할로 실제 거부 확인 → E 미션 4문항 → F 정리
+- 조직은 만들지 않음(계정 구조 변경 방지). 루트 키면 실습용 IAM 사용자 자동 생성·삭제
+- 리소스: CloudArchitect-Lab-SCP-Guardrail(정책), CloudArchitect-Lab-GuardrailRole(역할), /cloudarchitect-lab/ca14-2-guardrail-test(로그 그룹)
+
+[가이드북 14-2]
+https://bsmkorea1216sj.github.io/cloud_architecture/week/14/session/2
+- 콘솔 기반: Organizations 조회 → 가드레일 정책 → 권한 경계 역할 + TeamAdmin → 로그 그룹 → Switch role로 서울/버지니아 EC2, 로그 그룹 삭제 거부 확인 → (선택) CloudShell simulate-custom-policy 판정표 → 정리
+- 맨 끝 "코랩에서 실행할 경우": 노트북 링크, 태스크↔셀 대응표, 보안 비밀 설정
+- 코랩 사본: https://colab.research.google.com/github/bsmkorea1216sj/cloud_architecture/blob/main/public/files/week14/14-2-organizations-scp-lab.ipynb
+
+[유기적 연결]
+- 13장 VW 사례 → 코랩 미션 ④
+- 20장 Bancolombia "관리자도 우회 불가" → 코랩 C / 가이드 태스크 4
+- 17·18장 SCP → 코랩 C·D와 가이드 태스크 2의 가드레일 정책(같은 JSON)
+- 22장 해설 ↔ 코랩 판정표 ↔ 가이드 "결과 해석"
+
+[검증 범위]
+- 노트북: 모의 환경(moto)에서 IAM 사용자 키·루트 키 두 경로 A~F 실행 확인
+- 미검증: 실제 계정에서의 거부 판정(moto는 권한 경계 미적용), 콘솔 가이드 절차

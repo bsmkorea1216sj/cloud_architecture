@@ -15,7 +15,7 @@ learningObjectives:
 # AWS Organizations를 활용한 계정 관리 (26)
 
 > [!TIP]
-> 이 실습에서는 강의자료 **21~22쪽**의 실습과제를 콘솔에서 진행합니다. 강의자료 **16·17장의 SCP**(리전 제한, 로그 삭제 금지)를 하나의 **가드레일 정책**으로 묶고, 이 정책을 IAM 역할의 **권한 경계(Permissions boundary)** 로 걸어 SCP와 같은 동작을 직접 확인합니다. 역할에는 로그 그룹 삭제까지 허용하지만, 가드레일의 Deny 때문에 실제로는 거부되는 것을 봅니다.
+> 이 실습에서는 강의자료 **21~22쪽**의 실습과제를 콘솔에서 진행합니다. 강의자료 **17·18장의 SCP**(리전 제한, 로그 삭제 금지)를 하나의 **가드레일 정책**으로 묶고, 이 정책을 IAM 역할의 **권한 경계(Permissions boundary)** 로 걸어 SCP와 같은 동작을 직접 확인합니다. 역할에는 로그 그룹 삭제까지 허용하지만, 가드레일의 Deny 때문에 실제로는 거부되는 것을 봅니다.
 >
 > **수업 순서**: 콘솔 태스크 0~5 → 확인 질문 → 리소스 정리. 콘솔 대신 코랩으로 진행하려면 맨 끝 **코랩에서 실행할 경우**를 따릅니다. 코랩과 이 가이드는 **같은 정책과 같은 리소스 이름**을 쓰므로 결과가 같습니다.
 >
@@ -117,7 +117,7 @@ aws organizations describe-organization \
 
 ## 태스크 2: 가드레일 정책 만들기
 
-강의자료 **16장**(리전 제한)과 **17장**(로그 삭제 금지) SCP를 하나로 묶습니다. 루트에 기본 연결되는 `FullAWSAccess`도 함께 넣어 "최대 권한의 출발점"을 표현합니다.
+강의자료 **17장**(리전 제한)과 **18장**(로그 삭제 금지) SCP를 하나로 묶습니다. 루트에 기본 연결되는 `FullAWSAccess`도 함께 넣어 "최대 권한의 출발점"을 표현합니다.
 
 9. 상단 검색창에서 `IAM`을 검색하고 왼쪽 메뉴에서 **Policies**를 선택한 뒤 [[Create policy]]를 클릭합니다.
 
@@ -153,7 +153,7 @@ aws organizations describe-organization \
 ```
 
 > [!NOTE]
-> 강의자료 16장 원문의 허용 리전은 `us-west-2`이고, 실습은 서울 리전(`ap-northeast-2`)으로 바꿨습니다. 17장 원문에는 `logs:DeleteLogGroup`이 두 번 들어 있어 두 번째를 `logs:DeleteLogStream`으로 바로잡았습니다.
+> 강의자료 17장 원문의 허용 리전은 `us-west-2`이고, 실습은 서울 리전(`ap-northeast-2`)으로 바꿨습니다. 18장 원문에는 `logs:DeleteLogGroup`이 두 번 들어 있어 두 번째를 `logs:DeleteLogStream`으로 바로잡았습니다.
 
 11. [[Next]]를 클릭하고 **Policy name**에 `CloudArchitect-Lab-SCP-Guardrail`을 입력합니다.
 
@@ -242,7 +242,7 @@ aws organizations describe-organization \
    - **IAM role name**: `CloudArchitect-Lab-GuardrailRole`
    - **Display name**: `CA14-2-Guardrail`
 
-### 4.2 리전 제한 확인 (16장)
+### 4.2 리전 제한 확인 (17장)
 
 27. 상단 검색창에서 `EC2`를 검색하고 왼쪽 메뉴에서 **Instances**를 선택합니다. 서울 리전에서는 인스턴스 목록(없으면 빈 목록)이 표시됩니다. → **허용**
 
@@ -259,7 +259,7 @@ aws organizations describe-organization \
 
 29. 리전 선택기에서 다시 **Asia Pacific (Seoul) ap-northeast-2**를 선택합니다.
 
-### 4.3 로그 보호 확인 (17장)
+### 4.3 로그 보호 확인 (18장)
 
 30. CloudWatch → **Logs** → **Log groups**에서 `/cloudarchitect-lab/ca14-2-guardrail-test`가 보이는지 확인합니다. → 조회 **허용**
 
@@ -344,8 +344,8 @@ rm -f guardrail.json admin.json s3read.json
 | 신원 | 작업 @ 리전 | 근거 | 판정 |
 |---|---|---|---|
 | 관리자 | `ec2:RunInstances` @ 서울 | 모두 Allow | `allowed` |
-| 관리자 | `ec2:RunInstances` @ us-east-1 | 16장 리전 제한 Deny | `explicitDeny` |
-| 관리자 | `logs:DeleteLogGroup` | 17장 로그 보호 Deny | `explicitDeny` |
+| 관리자 | `ec2:RunInstances` @ us-east-1 | 17장 리전 제한 Deny | `explicitDeny` |
+| 관리자 | `logs:DeleteLogGroup` | 18장 로그 보호 Deny | `explicitDeny` |
 | 관리자 | `s3:CreateBucket` @ us-east-1 | S3는 리전 제한 대상 아님 | `allowed` |
 | S3 읽기 | `ec2:RunInstances` @ 서울 | 가드레일은 Allow지만 **IAM 정책에 없음** | `implicitDeny` |
 
