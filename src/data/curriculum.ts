@@ -699,16 +699,17 @@ export const curriculum: WeekCurriculum[] = [
     sessions: [
       {
         session: 1,
-        type: 'theory',
-        title: '다중 계정 아키텍처의 이해와 설계',
-        hasContent: false,
+        type: 'lab',
+        title: '다중 계정 아키텍처의 이해와 설계 (26)',
+        hasContent: true,
+        markdownPath: '/content/week14/14-1-multi-account.md',
         description:
-          'AWS 계정 개요, 다중 계정 전략, 다중 계정 설계 패턴',
-        awsServices: ['AWS Organizations'],
+          'AWS 계정 개요, 다중 계정 전략, 다중 계정 설계 패턴, 교차 계정 역할 수임 실습',
+        awsServices: ['AWS IAM', 'AWS STS', 'AWS Organizations'],
         learningObjectives: [
           'AWS 계정의 기본 개념과 조직 내 계정 관리의 중요성을 이해할 수 있습니다.',
-          '다중 계정 전략의 이점과 설계 원칙을 설명할 수 있습니다.',
-          '다중 계정 설계 패턴(보안, 로깅, 공유 서비스 계정)을 이해할 수 있습니다.',
+          '교차 계정 역할 수임(AssumeRole)의 원리와 최소 권한 원칙을 직접 확인할 수 있습니다.',
+          '다중 계정 설계 패턴(조직·환경·기능 기반 분리, 중앙 집중식 리소스 공유)을 설명할 수 있습니다.',
         ],
       },
       {
