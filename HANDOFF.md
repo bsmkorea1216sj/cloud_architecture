@@ -13,6 +13,8 @@
 | CA11-1 실습과제1 노트북 | [1uyrbEzc9E8II8IhYRsSkYuRSi4oDn5n5](https://colab.research.google.com/drive/1uyrbEzc9E8II8IhYRsSkYuRSi4oDn5n5) (링크가 있는 사용자 보기 공유) |
 | CA14-1(26).pptx | id `1yvaz3NdCorngWed7SuWQZdN1yE2ekarL` (23장) |
 | CA14-1 실습과제 노트북 | [19qlGCWevQNp154NvAr7R0OmYDhyVjF41](https://colab.research.google.com/drive/19qlGCWevQNp154NvAr7R0OmYDhyVjF41) (현재 비공개, 가이드에는 저장소 사본 링크 사용) |
+| 14-2(26).pptx | id `1NLJVuKT6irGyT2RgaQdIkmZT7bONcOhw` (23장, 원본 `14-2.pptx` id `1yULC3sT8c6zf_J3DKndpCFtzy8jnmF7P`는 그대로) |
+| CA14-2 실습과제 노트북 | [1zXD2_X7_oPF1pERMngl4GsOmBR9ERv3t](https://colab.research.google.com/drive/1zXD2_X7_oPF1pERMngl4GsOmBR9ERv3t) (가이드에는 저장소 사본 링크 사용) |
 | CA11-1 실습과제2 노트북 | [1Ih65s9xM_Z3DhdWvMNiyTD5MRhDWr3j2](https://colab.research.google.com/drive/1Ih65s9xM_Z3DhdWvMNiyTD5MRhDWr3j2) (링크가 있는 사용자 보기 공유) |
 
 ## 2. 차시별 진행 상황
@@ -51,6 +53,12 @@
 - 가이드 [14-1](https://bsmkorea1216sj.github.io/cloud_architecture/week/14/session/1) 신규: 콘솔 기반(역할 생성 → Switch role → CloudShell `assume-role`으로 허용 2·거부 2 확인 → 해석 → 정리) + 맨 끝 **코랩에서 실행할 경우**. 차시 유형을 `lab`, 제목에 (26).
 - 코랩 사본 `public/files/week14/14-1-multi-account-lab.ipynb`(출력 제거). 루트 키 인증 시 실습용 IAM 사용자 `CloudArchitect-Lab-StudentUser`를 자동 생성해 수임(루트는 역할 수임 불가), 셀 E에서 함께 삭제.
 - 코랩 노트북은 강의자 실습 계정에서 루트 키 경로로 C-2까지 실행 확인(허용 2·거부 2). **콘솔 가이드 절차(Switch role, CloudShell 명령)는 실제 계정에서 실행 검증하지 않았습니다.**
+
+### 14-2 · AWS Organizations (`14-2(26).pptx`, 23장) — 2026-12-02
+- 강의자료: 약어 하단 표기(6·7·9~12·14~18쪽), 2쪽 부제 (26), 17쪽 SCP 예시의 중복 `logs:DeleteLogGroup` → 두 번째를 `logs:DeleteLogStream`으로 정정. 13쪽 Volkswagen FS 사례(1,600+ 계정·엔지니어 8명·워크로드당 4계정, AWS 고객 사례), 20쪽 GE·GoDaddy·Bancolombia SCP 사례(AWS Organizations 고객 페이지), 21쪽 실습과제, 22쪽 실습 해설(SCP 판정 흐름·판정표·SCP vs 권한 경계) 추가.
+- 가이드 [14-2](https://bsmkorea1216sj.github.io/cloud_architecture/week/14/session/2) 신규: Organizations 콘솔 조회(조직 생성 버튼 누르지 않음) → 16·17장 SCP를 묶은 가드레일 관리형 정책 → 권한 경계 역할 + TeamAdmin 인라인 → 테스트 로그 그룹 → Switch role로 서울/버지니아 EC2, 로그 그룹 삭제 거부 확인 → (선택) CloudShell `simulate-custom-policy` 판정표 → 정리 + **코랩에서 실행할 경우**. 차시 유형 `lab`, 제목 (26).
+- 코랩 사본 `public/files/week14/14-2-organizations-scp-lab.ipynb`(출력 제거). 조직은 만들지 않고 조회만 하며, SCP 원리는 시뮬레이터와 권한 경계로 체험. 루트 키면 14-1처럼 실습용 IAM 사용자 자동 생성·삭제.
+- **검증 범위:** 노트북은 moto 모의 환경에서 IAM 사용자·루트 키 두 경로 모두 A~F 실행 확인(moto는 권한 경계를 적용하지 않아 D-2 거부 판정과 `simulate_custom_policy`는 실제 계정에서 미검증). 콘솔 가이드 절차는 실제 계정에서 실행 검증하지 않았습니다.
 
 ## 3. 확인 필요 / 다음 할 일
 1. 11-2 가이드 변경분을 커밋할지 결정합니다.

@@ -714,12 +714,13 @@ export const curriculum: WeekCurriculum[] = [
       },
       {
         session: 2,
-        type: 'theory',
-        title: 'AWS Organizations를 활용한 계정 관리',
-        hasContent: false,
+        type: 'lab',
+        title: 'AWS Organizations를 활용한 계정 관리 (26)',
+        hasContent: true,
+        markdownPath: '/content/week14/14-2-organizations-scp.md',
         description:
-          'AWS Organizations 개요, AWS Organizations 설정 및 관리, 정책을 통한 계정 관리',
-        awsServices: ['AWS Organizations'],
+          'AWS Organizations 개요, AWS Organizations 설정 및 관리, 정책을 통한 계정 관리, SCP 가드레일 평가 실습',
+        awsServices: ['AWS Organizations', 'AWS IAM', 'Amazon CloudWatch Logs'],
         learningObjectives: [
           'AWS Organizations의 핵심 개념과 다중 계정 환경에서의 역할을 이해할 수 있습니다.',
           'AWS Organizations를 설정하고 OU(조직 단위)를 구성할 수 있습니다.',
