@@ -99,16 +99,17 @@ export const curriculum: WeekCurriculum[] = [
       },
       {
         session: 2,
-        type: 'theory',
+        type: 'lab',
         title: 'TCP/IP 계층과 네트워크 유형',
         hasContent: true,
         markdownPath: '/content/week2/2-2-tcpip-network.md',
-        description: 'TCP/IP 4계층, TCP와 UDP, 네트워크의 정의와 LAN·WAN·PAN',
+        description: 'TCP/IP 4계층, TCP와 UDP, 네트워크 유형 + 콘솔 명령으로 계층별 정보 확인 실습',
         awsServices: [],
         learningObjectives: [
           'TCP/IP 4계층과 OSI 7계층의 대응 관계를 설명할 수 있습니다.',
           'TCP와 UDP의 차이와 사용 예를 구분할 수 있습니다.',
           '네트워크의 규모별 유형(LAN, WAN, PAN 등)을 설명할 수 있습니다.',
+          '콘솔 명령(arp, tracert, netstat, Test-NetConnection, nslookup, curl)으로 계층별 정보를 확인할 수 있습니다.',
         ],
       },
       {

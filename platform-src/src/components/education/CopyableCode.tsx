@@ -1,3 +1,4 @@
+import { copyText } from '@/components/ui/SafeCopyButton'
 import React, { useState } from 'react'
 import {
     Box,
@@ -28,7 +29,7 @@ export const CopyableCode: React.FC<CopyableCodeProps> = ({
 
     const handleCopy = async () => {
         try {
-            await navigator.clipboard.writeText(term)
+            if (!(await copyText(term))) throw new Error('copy failed')
             setCopied(true)
             setTimeout(() => setCopied(false), 2000)
         } catch (err) {

@@ -7,6 +7,7 @@ learningObjectives:
   - TCP/IP 4계층과 OSI 7계층의 대응 관계를 설명할 수 있습니다.
   - TCP와 UDP의 차이와 사용 예를 구분할 수 있습니다.
   - 네트워크의 규모별 유형(LAN, WAN, PAN 등)을 설명할 수 있습니다.
+  - 콘솔 명령(arp, tracert, netstat, Test-NetConnection, nslookup, curl)으로 계층별 정보를 확인할 수 있습니다.
 ---
 
 > [!TIP]
@@ -74,7 +75,134 @@ learningObjectives:
 >
 > Azure **가상 네트워크(VNet)** 는 클라우드 안에 만드는 나만의 LAN과 같습니다. 회사 LAN과 VNet을 VPN Gateway나 ExpressRoute로 잇는 것은 WAN 연결에 해당합니다(7주차).
 
-## 5. 확인 문제
+## 5. 실습: 콘솔에서 TCP/IP 4계층 확인하기
+
+> [!TIP]
+> 내 PC의 명령 콘솔에서 **계층마다 하나씩** 명령을 실행해 보고, 결과가 어느 계층의 정보인지 연결해 봅니다. 3-2 실습(윈도우 네트워크 명령어)의 예습이기도 합니다. Azure 비용은 들지 않습니다.
+
+> [!DOWNLOAD]
+> 준비물: Windows PC. [[Windows]] + [[R]] → `cmd` 입력 → [[확인]]으로 명령 프롬프트를 엽니다. PowerShell 명령은 시작 메뉴에서 **Windows PowerShell**을 열어 실행합니다.
+
+| 계층 | 확인할 것 | 명령 |
+|---|---|---|
+| 네트워크 인터페이스 | 내 MAC 주소, 같은 LAN 장치의 MAC | `getmac`, `arp -a` |
+| 인터넷 | 내 IP·게이트웨이, 목적지까지의 경로 | `ipconfig`, `tracert` |
+| 전송 | TCP 연결 상태, UDP 포트, 포트 연결 테스트 | `netstat`, `Test-NetConnection` |
+| 응용 | DNS 조회, HTTP 요청과 응답 | `nslookup`, `curl` |
+
+### 태스크 1: 네트워크 인터페이스 계층 – MAC 주소
+
+1. 내 네트워크 어댑터의 MAC 주소를 확인합니다.
+
+```bash
+getmac /v
+```
+
+2. 같은 LAN에서 최근 통신한 장치의 IP와 MAC 주소 표(ARP 캐시)를 봅니다.
+
+```bash
+arp -a
+```
+
+> [!OUTPUT]
+> ```
+> 인터페이스: 192.168.0.23 --- 0x5
+>   인터넷 주소           물리적 주소           유형
+>   192.168.0.1           a4-b1-c2-xx-xx-xx     동적
+> ```
+
+3. 해석: `192.168.0.1`(공유기)의 **물리적 주소(MAC)** 가 보입니다. 같은 LAN 안에서는 IP 주소를 **ARP**로 MAC 주소로 바꿔 프레임을 전달합니다. ARP 표에 보이는 장치들이 바로 **내 LAN**에 있는 장치입니다.
+
+### 태스크 2: 인터넷 계층 – IP 주소와 경로
+
+4. 내 IP 주소와 기본 게이트웨이(라우터)를 확인합니다.
+
+```bash
+ipconfig
+```
+
+5. Google DNS 서버까지 패킷이 거치는 라우터(홉)를 봅니다.
+
+```bash
+tracert -d 8.8.8.8
+```
+
+6. 해석: 1번 홉은 내 공유기(LAN의 출구), 그다음부터는 통신사(ISP)와 인터넷의 라우터입니다. **LAN을 벗어나 WAN(인터넷)으로 나가는 지점**이 첫 홉이라는 점을 확인합니다. `-d`는 이름 조회를 생략해 결과를 빨리 보여 줍니다.
+
+### 태스크 3: 전송 계층 – TCP와 UDP
+
+7. 웹 브라우저로 아무 사이트나 하나 연 다음, TCP 연결 중 연결이 성립된 것만 봅니다.
+
+```bash
+netstat -n -p tcp | findstr ESTABLISHED
+```
+
+8. 해석: `로컬 주소 192.168.0.23:51234 → 외부 주소 142.250.x.x:443 ESTABLISHED`처럼 보입니다. **443**은 HTTPS 서버 포트이고, 내 쪽 포트(51234 등)는 운영 체제가 임시로 고른 번호입니다. TCP는 연결을 맺으므로 **상태(State)** 가 있습니다.
+
+9. UDP 소켓 목록을 봅니다.
+
+```bash
+netstat -an -p udp
+```
+
+10. 해석: UDP에는 **상태 열이 비어 있습니다.** UDP는 연결을 맺지 않는(비연결) 프로토콜이기 때문입니다. `:53`(DNS), `:5353`(mDNS), `:1900`(SSDP)처럼 빠른 조회·알림용 포트가 많이 보입니다.
+
+11. PowerShell에서 특정 서버의 TCP 포트에 연결되는지 테스트합니다. `TcpTestSucceeded : True`면 3-way handshake가 성공한 것입니다.
+
+```powershell
+Test-NetConnection www.hanyang.ac.kr -Port 443
+Test-NetConnection www.hanyang.ac.kr -Port 23
+```
+
+12. 해석: 443(HTTPS)은 `True`, 23(Telnet)은 서버가 열어 두지 않아 `False`가 나옵니다. **포트 번호가 어떤 프로그램(서비스)으로 갈지 정한다**는 전송 계층의 역할을 확인할 수 있습니다.
+
+### 태스크 4: 응용 계층 – DNS와 HTTP
+
+13. 도메인 이름을 IP 주소로 바꾸는 DNS(응용 계층, 기본적으로 UDP 53번)를 실행합니다.
+
+```bash
+nslookup www.hanyang.ac.kr
+```
+
+14. 웹 서버에 HTTP 요청을 보내고 응답 헤더만 받아 봅니다. Windows 10 이상에는 `curl`이 기본으로 들어 있습니다.
+
+```bash
+curl -I https://www.microsoft.com
+```
+
+> [!OUTPUT]
+> ```
+> HTTP/1.1 200 OK
+> Content-Type: text/html
+> ...
+> ```
+
+15. 해석: 첫 줄의 `HTTP/1.1 200 OK`가 응용 계층 프로토콜(HTTP)의 **응답 상태**입니다. 레스토랑 비유로 하면 주문(요청)에 대해 주방(서버)이 "주문 완료"라고 돌려준 것입니다. 302·301이 나오면 다른 주소로 안내(리디렉션)한 것입니다.
+
+16. 요청과 응답의 전체 흐름을 자세히 보려면 `-v`를 붙입니다. `Connected to ... port 443`(전송 계층 연결) → TLS 핸드셰이크 → `GET / HTTP/1.1`(응용 계층 요청) 순서로 진행되는 것을 확인합니다.
+
+```bash
+curl -v -o NUL https://www.microsoft.com
+```
+
+> [!NOTE] macOS·Linux 사용자
+>
+> `getmac` 대신 `ifconfig`(또는 `ip link`), `tracert` 대신 `traceroute`, `netstat -n -p tcp` 대신 `netstat -an -p tcp`(macOS) 또는 `ss -tn`(Linux), `Test-NetConnection` 대신 `nc -zv www.hanyang.ac.kr 443`, `-o NUL` 대신 `-o /dev/null`을 씁니다.
+
+### 제출
+
+17. 다음 표를 채우고, 각 칸의 근거가 된 명령 결과를 캡처해 제출합니다. MAC 주소와 공인 IP는 일부 가립니다.
+
+| 계층 | 내가 확인한 값 | 사용한 명령 |
+|---|---|---|
+| 네트워크 인터페이스 | 공유기의 MAC 주소 앞 6자리 | |
+| 인터넷 | 내 사설 IP, 첫 번째 홉 IP | |
+| 전송 | ESTABLISHED 연결 1개(로컬 포트 → 원격 포트) | |
+| 응용 | www.hanyang.ac.kr의 IP, curl 응답 상태 코드 | |
+
+✅ **실습 완료**: 콘솔 명령으로 TCP/IP 4계층의 정보를 하나씩 확인했습니다.
+
+## 6. 확인 문제
 
 1. OSI의 응용·표현·세션 계층은 TCP/IP의 어느 계층에 해당하나요?
 2. 실시간 화상 통화에 UDP를 많이 쓰는 이유는 무엇인가요?
@@ -99,3 +227,7 @@ TCP는 신뢰성, UDP는 속도. 서비스 성격에 맞춰 고릅니다
 🌐
 규모별 네트워크
 PAN → LAN → MAN → WAN 순으로 범위가 넓어집니다
+
+🖥️
+콘솔로 계층 확인
+arp(MAC) · tracert(IP 경로) · netstat·Test-NetConnection(TCP/UDP·포트) · nslookup·curl(DNS·HTTP)
